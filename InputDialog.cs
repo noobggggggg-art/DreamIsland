@@ -44,7 +44,7 @@ namespace DreamIsland
                 Title = title,
                 Width = 420,
                 SizeToContent = SizeToContent.Height,
-                WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                WindowStartupLocation = WindowStartupLocation.Manual,
                 ResizeMode = ResizeMode.NoResize,
                 WindowStyle = WindowStyle.None,
                 AllowsTransparency = true,
@@ -147,6 +147,18 @@ namespace DreamIsland
                 if (e.Key == Key.Escape) w.DialogResult = false;
                 else if (e.Key == Key.Enter) save();
             };
+
+            // по центру того монитора, где остров (CenterScreen всегда берёт основной)
+            Action center = () =>
+            {
+                var m = Displays.Current ?? Displays.Primary();
+                double k = Displays.PxToDip;
+                double h = w.ActualHeight > 0 ? w.ActualHeight : 260;
+                w.Left = m.Left * k + (m.Width * k - w.Width) / 2;
+                w.Top = m.Top * k + (m.Height * k - h) / 2;
+            };
+            center();
+            w.Loaded += (s, e) => center();
 
             w.Content = card;
             w.ShowDialog();

@@ -79,6 +79,31 @@ namespace DreamIsland
         public Func<bool> IslandGlass;
         public Action<bool> SetIslandGlass;
 
+        /// <summary>Выбор монитора для острова (даёт главное окно).</summary>
+        public Func<string> MonitorMode;
+        public Action<string> SetMonitorMode;
+
+        private UIElement MonitorRow()
+        {
+            var screens = Displays.All();
+            var names = new System.Collections.Generic.List<string> { "Основной", "Где активное окно", "Где курсор" };
+            var keys = new System.Collections.Generic.List<string> { "primary", "follow", "cursor" };
+            foreach (var d in screens) { names.Add(d.Title); keys.Add(d.Name); }
+
+            var values = new int[names.Count];
+            for (int i = 0; i < values.Length; i++) values[i] = i;
+
+            var box = new StackPanel();
+            if (screens.Count < 2)
+                box.Children.Add(Hint("Сейчас подключён один монитор. Подключите второй, и здесь появится выбор, где жить острову."));
+
+            box.Children.Add(Choice("Монитор острова", names.ToArray(), values,
+                () => { int i = keys.IndexOf(MonitorMode != null ? MonitorMode() : "primary"); return i < 0 ? 0 : i; },
+                v => { if (SetMonitorMode != null) SetMonitorMode(keys[v]); }));
+            box.Children.Add(Hint("«Где активное окно» и «Где курсор»: остров сам перелетает на нужный монитор. Колонки и подсветка под видео следят за тем же монитором."));
+            return box;
+        }
+
         private UIElement GlassRow()
         {
             var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };

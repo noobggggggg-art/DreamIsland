@@ -42,6 +42,8 @@ namespace DreamIsland
                 StartCountdown = StartCustomTimer,
                 AlarmsChanged = OnAlarmsChanged,
                 IslandGlass = () => _glassOn,
+                MonitorMode = () => _monMode,
+                SetMonitorMode = SetMonitorMode,
                 SetIslandGlass = SetIslandGlass,
                 ExitRequested = () => { var exit = FindMenuDeep("exit"); if (exit != null) exit.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent, exit)); }
             };

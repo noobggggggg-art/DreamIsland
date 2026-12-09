@@ -323,7 +323,7 @@ namespace DreamIsland
                 double x = centerX - w.Width / 2;
                 double y = screenH / 2 - w.Height / 2;
 
-                w.PlaceAt(x, y, left);
+                w.PlaceAt(x + _monOx, y + _monOy, left);
                 Feed(w, color, f, flash, build, drop, rest, lull, dropBoost);
             }
             else if (++miss > MissLimit)
@@ -343,7 +343,7 @@ namespace DreamIsland
                     double x = centerX - w.Width / 2;
                     double y = screenH / 2 - w.Height / 2;
 
-                    w.PlaceAt(x, y, left);
+                    w.PlaceAt(x + _monOx, y + _monOy, left);
                     Feed(w, color, f, flash, build, drop, rest, lull, dropBoost);
                 }
                 else

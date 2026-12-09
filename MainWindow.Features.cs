@@ -110,6 +110,7 @@ namespace DreamIsland
             DisposeDownloads();
             DisposeVol();
             DisposeAlarms();
+            DisposeMonitors();
             _glassTick.Stop();
         }
 

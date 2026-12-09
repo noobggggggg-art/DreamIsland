@@ -35,6 +35,14 @@ namespace DreamIsland
         private volatile bool _stop;
         private volatile ScreenSnapshot _snap;
 
+        // какой монитор снимать: x, y, ширина, высота в пикселях; null — основной
+        private volatile int[] _rect;
+
+        public void SetRect(int x, int y, int w, int h)
+        {
+            _rect = (w > 0 && h > 0) ? new[] { x, y, w, h } : null;
+        }
+
         public bool Running { get { return _thread != null; } }
         public ScreenSnapshot Latest { get { return _snap; } }
 
@@ -138,12 +146,15 @@ namespace DreamIsland
                 {
                     long t0 = Environment.TickCount64;
 
+                    int sx = 0, sy = 0;
                     int sw = GetSystemMetrics(0), sh = GetSystemMetrics(1);   // SM_CXSCREEN / SM_CYSCREEN
+                    var rc = _rect;
+                    if (rc != null) { sx = rc[0]; sy = rc[1]; sw = rc[2]; sh = rc[3]; }
                     if (sw <= 0 || sh <= 0) { Thread.Sleep(250); continue; }
 
                     IntPtr screen = GetDC(IntPtr.Zero);
                     bool ok = false;
-                    try { ok = StretchBlt(mem, 0, 0, W, H, screen, 0, 0, sw, sh, SRCCOPY); }
+                    try { ok = StretchBlt(mem, 0, 0, W, H, screen, sx, sy, sw, sh, SRCCOPY); }
                     finally { ReleaseDC(IntPtr.Zero, screen); }
 
                     if (ok)

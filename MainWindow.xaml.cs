@@ -116,8 +116,7 @@ namespace DreamIsland
                     new GradientStop(Color.FromArgb(0x2A, 0xA7, 0x8B, 0xFA), 1)
                 }, new Point(0, 0), new Point(1, 1));
 
-            Left = (SystemParameters.PrimaryScreenWidth - Width) / 2;
-            Top = 6;
+            InitMonitors();   // остров ставится на выбранный монитор
 
             // эквалайзер, прогресс и свечение используют один цвет
             foreach (UIElement el in Bars.Children)

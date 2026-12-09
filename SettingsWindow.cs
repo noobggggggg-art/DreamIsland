@@ -120,17 +120,20 @@ namespace DreamIsland
             ResizeMode = ResizeMode.NoResize;
             UseLayoutRounding = true;
             FontFamily = new FontFamily("Segoe UI Variable Display, Segoe UI");
-            Left = 0;
-            Top = 0;
-            Width = SystemParameters.PrimaryScreenWidth;
-            Height = SystemParameters.PrimaryScreenHeight;
+            // окно настроек открывается на том мониторе, где остров
+            var mon = Displays.Current ?? Displays.Primary();
+            double dip = Displays.PxToDip;
+            Left = mon.Left * dip;
+            Top = mon.Top * dip;
+            Width = mon.Width * dip;
+            Height = mon.Height * dip;
 
             _pw = Math.Min(940, Width * 0.72);
             _ph = Math.Min(660, Height * 0.80);
 
             // затемнение за интерфейсом: клик по нему закрывает окно
             // снимок экрана до показа окна: из него делается размытое стекло
-            var shot = Fancy ? Backdrop.Capture() : null;
+            var shot = Fancy ? Backdrop.CaptureRect(mon.Left, mon.Top, mon.Width, mon.Height, 8) : null;
             _scrim = BuildScrim(shot);
             _scrim.MouseLeftButtonDown += (s, e) => CloseAnimated(null);
             _root.Children.Add(_scrim);
@@ -535,6 +538,7 @@ namespace DreamIsland
             p.Children.Add(Toggle("Точка записи (микрофон / камера)", "priv"));
             p.Children.Add(Toggle("Экономия видеопамяти", "lowgpu", "Вступает в силу после перезапуска"));
             if (SetIslandGlass != null) p.Children.Add(GlassRow());
+            if (SetMonitorMode != null) { p.Children.Add(Section("Мониторы")); p.Children.Add(MonitorRow()); }
 
             p.Children.Add(Section("Обновления"));
             p.Children.Add(Toggle("Автоматически проверять обновления", "autoupdate"));

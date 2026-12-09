@@ -34,8 +34,9 @@ namespace DreamIsland
             ResizeMode = ResizeMode.NoResize;
             Focusable = false;
             SizeToContent = SizeToContent.WidthAndHeight;
-            Left = 12;
-            Top = 56;
+            var mon = Displays.Current ?? Displays.Primary();
+            Left = mon.Left * Displays.PxToDip + 12;
+            Top = mon.Top * Displays.PxToDip + 56;
 
             _text = new TextBlock
             {
