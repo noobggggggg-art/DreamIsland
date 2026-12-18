@@ -16,6 +16,7 @@ namespace DreamIsland
     {
         private bool _glassOn;
         private Grid _glassLayer;
+        private Border _glassTint;
         private Image _glassImg;
         private readonly DispatcherTimer _glassTick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
 
@@ -64,10 +65,8 @@ namespace DreamIsland
             RenderOptions.SetBitmapScalingMode(_glassImg, BitmapScalingMode.HighQuality);
 
             // тонировка: остров остаётся тёмным, но не глухо чёрным
-            var tint = new Border
-            {
-                Background = new LinearGradientBrush(Color.FromArgb(0xC4, 0x14, 0x0E, 0x26), Color.FromArgb(0xDC, 0x04, 0x04, 0x08), 90)
-            };
+            var tint = new Border { Background = ThemeGlassBrush() };   // цвета берутся из выбранной темы
+            _glassTint = tint;
 
             // блик по верхней кромке: свет падает сверху
             var sheen = new Border

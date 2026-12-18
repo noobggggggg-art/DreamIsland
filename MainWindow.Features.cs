@@ -91,6 +91,7 @@ namespace DreamIsland
             InitGames();
             InitAlarms();
             InitGlass();
+            InitTheme();
             Apply();
         }
 
@@ -98,6 +99,7 @@ namespace DreamIsland
         {
             _eqTick.Stop();
             _obsTick.Stop();
+            DisposeTheme();
             _levels.Dispose();
             _obs.Stop();
             _clipboard.Dispose();

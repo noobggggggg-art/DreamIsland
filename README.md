@@ -44,6 +44,8 @@ A "Dynamic Island" for Windows 10/11, inspired by the iPhone: a small black caps
 - timer, stopwatch, pomodoro (25/5);
 - **alarms** at a time of day (repeat days, label, sound, snooze by clicking the island) and a **custom timer** (h / m / s) — the "Будильник" tab of the settings window;
 - **multi-monitor**: the island lives on the monitor you pick or follows the active window / cursor; speakers and video colours follow the same monitor (Settings → Мониторы);
+- **themes** (Settings → Оформление): classic, New Year, Halloween, Valentine's, Sakura, Cyberpunk, Ocean, plus *Auto* that switches by date; each theme recolours the island and adds animated particles (snow and a bulb garland, bats and embers, hearts, petals, scan lines, bubbles);
+- **monitor switch animation** (Settings → Мониторы): Slide, Bubble, Portal or Drop;
 - clipboard history: copy something, hover the island within 8 seconds to see the last 5 items, click one to paste it;
 - start with Windows;
 - automatic updates from GitHub.

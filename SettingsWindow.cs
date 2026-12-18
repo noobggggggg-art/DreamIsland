@@ -537,8 +537,14 @@ namespace DreamIsland
             p.Children.Add(Toggle("Запускать вместе с Windows", "autostart"));
             p.Children.Add(Toggle("Точка записи (микрофон / камера)", "priv"));
             p.Children.Add(Toggle("Экономия видеопамяти", "lowgpu", "Вступает в силу после перезапуска"));
+            if (SetThemeKey != null) { p.Children.Add(Section("Оформление")); p.Children.Add(ThemeRow()); }
             if (SetIslandGlass != null) p.Children.Add(GlassRow());
-            if (SetMonitorMode != null) { p.Children.Add(Section("Мониторы")); p.Children.Add(MonitorRow()); }
+            if (SetMonitorMode != null)
+            {
+                p.Children.Add(Section("Мониторы"));
+                p.Children.Add(MonitorRow());
+                if (SetMonitorAnim != null) p.Children.Add(MonitorAnimRow());
+            }
 
             p.Children.Add(Section("Обновления"));
             p.Children.Add(Toggle("Автоматически проверять обновления", "autoupdate"));

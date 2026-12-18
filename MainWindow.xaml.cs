@@ -260,7 +260,7 @@ namespace DreamIsland
             if (data == null)
             {
                 Art.Background = new SolidColorBrush(Color.FromRgb(0x22, 0x22, 0x22));
-                SetAccent(Green);
+                SetAccent(_theme.Accent);
                 return;
             }
 

@@ -83,6 +83,45 @@ namespace DreamIsland
         public Func<string> MonitorMode;
         public Action<string> SetMonitorMode;
 
+        /// <summary>Темы острова (даёт главное окно).</summary>
+        public Func<string[]> ThemeTitles;
+        public Func<string[]> ThemeKeys;
+        public Func<string> ThemeKey;
+        public Action<string> SetThemeKey;
+
+        /// <summary>Анимация перелёта между мониторами (даёт главное окно).</summary>
+        public Func<string> MonitorAnim;
+        public Action<string> SetMonitorAnim;
+
+        private UIElement ThemeRow()
+        {
+            var names = ThemeTitles();
+            var keys = ThemeKeys();
+            var values = new int[names.Length];
+            for (int i = 0; i < values.Length; i++) values[i] = i;
+
+            var box = new StackPanel();
+            box.Children.Add(Choice("Тема острова", names, values,
+                () => { int i = Array.IndexOf(keys, ThemeKey()); return i < 0 ? 0 : i; },
+                v => SetThemeKey(keys[v])));
+            box.Children.Add(Hint("Меняет цвета, рамку и «погоду» внутри острова. «Авто» включает новогоднюю, хэллоуинскую, сакуру и 14 февраля в нужные даты. Без эффектов частиц при включённой «Экономии видеопамяти»."));
+            return box;
+        }
+
+        private UIElement MonitorAnimRow()
+        {
+            var keys = new[] { "slide", "pop", "warp", "drop" };
+            var names = new[] { "Скольжение", "Пузырь", "Портал", "Падение" };
+            var values = new[] { 0, 1, 2, 3 };
+
+            var box = new StackPanel();
+            box.Children.Add(Choice("Анимация перелёта между мониторами", names, values,
+                () => { int i = Array.IndexOf(keys, MonitorAnim()); return i < 0 ? 0 : i; },
+                v => SetMonitorAnim(keys[v])));
+            box.Children.Add(Hint("Скольжение: остров уезжает в сторону нового монитора и выезжает с другой стороны. Пузырь: схлопывается и пружинисто раздувается. Портал: сжимается в луч и разворачивается. При выборе анимация проигрывается для примера."));
+            return box;
+        }
+
         private UIElement MonitorRow()
         {
             var screens = Displays.All();

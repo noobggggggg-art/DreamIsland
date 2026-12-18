@@ -492,7 +492,7 @@ namespace DreamIsland
             foreach (var sc in _emoScale) sc.ScaleY = 0.2;
 
             _islandBrush.BeginAnimation(SolidColorBrush.ColorProperty, null);
-            _islandBrush.Color = Colors.Black;
+            _islandBrush.Color = _themeBase;
 
             _flash = 0;
             _kickEnv = 0;

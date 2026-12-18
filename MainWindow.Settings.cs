@@ -45,6 +45,12 @@ namespace DreamIsland
                 MonitorMode = () => _monMode,
                 SetMonitorMode = SetMonitorMode,
                 SetIslandGlass = SetIslandGlass,
+                ThemeTitles = ThemeTitleList,
+                ThemeKeys = ThemeKeyList,
+                ThemeKey = () => _themeSetting,
+                SetThemeKey = SetTheme,
+                MonitorAnim = () => _monAnim,
+                SetMonitorAnim = SetMonitorAnim,
                 ExitRequested = () => { var exit = FindMenuDeep("exit"); if (exit != null) exit.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent, exit)); }
             };
             _settings.Closed += (s, e) => _settings = null;
