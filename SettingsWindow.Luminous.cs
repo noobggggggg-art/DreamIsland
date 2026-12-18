@@ -93,6 +93,29 @@ namespace DreamIsland
         public Func<string> MonitorAnim;
         public Action<string> SetMonitorAnim;
 
+        private UIElement SwitchRow(string title, string hint, bool on, Action<bool> set)
+        {
+            var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            text.Children.Add(T(title, 14, White, FontWeights.Normal));
+            if (hint != null)
+            {
+                var h = T(hint, 11.5, Dim, FontWeights.Normal);
+                h.Margin = new Thickness(0, 2, 0, 0);
+                text.Children.Add(h);
+            }
+
+            var sw = Switch(on, set);
+            sw.VerticalAlignment = VerticalAlignment.Center;
+
+            var grid = new Grid();
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            grid.Children.Add(text);
+            Grid.SetColumn(sw, 1);
+            grid.Children.Add(sw);
+            return RowBox(grid);
+        }
+
         private UIElement ThemeRow()
         {
             var names = ThemeTitles();

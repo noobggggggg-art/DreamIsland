@@ -45,6 +45,8 @@ namespace DreamIsland
                 MonitorMode = () => _monMode,
                 SetMonitorMode = SetMonitorMode,
                 SetIslandGlass = SetIslandGlass,
+                TrChanged = OnTranslatorChanged,
+                TrTestProfile = TrTestProfile,
                 ThemeTitles = ThemeTitleList,
                 ThemeKeys = ThemeKeyList,
                 ThemeKey = () => _themeSetting,

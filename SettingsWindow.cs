@@ -54,10 +54,10 @@ namespace DreamIsland
         private readonly Border _exit;
         private readonly Border _card;
         private readonly ScrollViewer _scroll;
-        private readonly Border[] _cat = new Border[7];
+        private readonly Border[] _cat = new Border[8];
 
-        private static readonly string[] CatIcons = { "\u25F7", "\uE121", "\u266A", "\u2726", "\u25A6", "\u2197", "\u2699" };
-        private static readonly string[] CatNames = { "Часы", "Будильник", "Звук", "Удобство", "Сервисы", "Статистика", "Настройки" };
+        private static readonly string[] CatIcons = { "\u25F7", "\uE121", "\u266A", "\u2726", "\u25A6", "\u2197", "\uE774", "\u2699" };
+        private static readonly string[] CatNames = { "Часы", "Будильник", "Звук", "Удобство", "Сервисы", "Статистика", "Переводчик", "Настройки" };
 
         private readonly double _pw, _ph;
 
@@ -297,6 +297,7 @@ namespace DreamIsland
             _mixTimer.Tick += (s, e) => RefreshMixer();
             _statTimer.Tick += (s, e) => RefreshStats();
             Closed += (s, e) => { StopMixer(); StopStats(); };
+            PreviewKeyDown += TrPreviewKey;   // запись сочетания клавиш для переводчика
             KeyDown += (s, e) => { if (e.Key == Key.Escape) CloseAnimated(null); };
             Loaded += (s, e) => { Intro(); Activate(); Focus(); };
         }
@@ -388,7 +389,7 @@ namespace DreamIsland
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(30) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             var icon = T(CatIcons[idx], 17, PurpleLight, FontWeights.Normal);
-            if (idx == 1) icon.FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets");   // значок будильника
+            if (idx == 1 || idx == 6) icon.FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets");   // значок будильника
             icon.VerticalAlignment = VerticalAlignment.Center;
             var name = T(CatNames[idx], 15, White, FontWeights.SemiBold);
             name.VerticalAlignment = VerticalAlignment.Center;
@@ -439,6 +440,7 @@ namespace DreamIsland
                 case 3: page = PageComfort(); break;
                 case 4: page = PageServices(); break;
                 case 5: page = PageStats(); break;
+                case 6: page = PageTranslator(); break;
                 default: page = PageSettings(); break;
             }
 

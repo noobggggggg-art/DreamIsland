@@ -92,6 +92,7 @@ namespace DreamIsland
             InitAlarms();
             InitGlass();
             InitTheme();
+            InitTranslator();
             Apply();
         }
 
@@ -100,6 +101,7 @@ namespace DreamIsland
             _eqTick.Stop();
             _obsTick.Stop();
             DisposeTheme();
+            DisposeTranslator();
             _levels.Dispose();
             _obs.Stop();
             _clipboard.Dispose();
@@ -513,6 +515,7 @@ namespace DreamIsland
         private bool HandleClipboard()
         {
             if (!_clipEnabled) return true;
+            if (_trBusy) return true;   // переводчик сам нажал Ctrl+C
             if (IsClipboardExcluded()) return true;
 
             if (Clipboard.ContainsText())
@@ -532,6 +535,7 @@ namespace DreamIsland
                 RefreshClipPanel();
 
                 ShowToast("\uE8C8", false, Snow, "Скопировано", t.Length + " симв.", Gray, -1, 1400);
+                if (TranslatorConfig.Current.Enabled && TranslatorConfig.Current.Auto && HasLetters(t)) ShowTranslation(t, TranslatorConfig.Current.Profiles[0], true);
                 return true;
             }
 
