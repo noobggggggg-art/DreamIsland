@@ -79,8 +79,8 @@ namespace DreamIsland
         private sealed class Particle
         {
             public Shape S;
-            public int Kind;                  // 0 падает, 1 всплывает, 2 летит вбок, 3 строка развёртки
-            public double X, Y, VX, VY, Ph, Sp, Op, Vr, Wob;
+            public int Kind;                  // 0 падает, 1 всплывает, 2 летит вбок, 3 строка развёртки, 4 искра-вспышка
+            public double X, Y, VX, VY, Ph, Sp, Op, Vr, Wob, Life;
             public bool Fresh = true;
             public ScaleTransform Flap;       // взмах крыльев
             public RotateTransform Rt;        // вращение лепестка
@@ -194,6 +194,10 @@ namespace DreamIsland
             if (!_hasMedia) SetAccent(t.Accent);
 
             BuildDeco(t.Deco);
+
+            // рамка создана заново: возвращаем «дыхание» и перерисовываем эффекты экрана под тему
+            ApplyIslandBreath();
+            if (_fxReady) ApplyScreenFx();
         }
 
         // ---------- частицы ----------
@@ -372,8 +376,28 @@ namespace DreamIsland
             double W = _decoCanvas.ActualWidth, H = _decoCanvas.ActualHeight;
             if (W < 20 || H < 10) return;
 
+            // искры-вспышки (при уведомлениях): летят из центра и гаснут
+            for (int j = _parts.Count - 1; j >= 0; j--)
+            {
+                var b = _parts[j];
+                if (b.Kind != 4) continue;
+                b.Life -= dt;
+                if (b.Life <= 0)
+                {
+                    _decoCanvas.Children.Remove(b.S);
+                    _parts.RemoveAt(j);
+                    continue;
+                }
+                b.X += b.VX * dt;
+                b.Y += b.VY * dt;
+                b.S.Opacity = Math.Min(1, b.Life / 0.35);
+                Canvas.SetLeft(b.S, b.X);
+                Canvas.SetTop(b.S, b.Y);
+            }
+
             foreach (var p in _parts)
             {
+                if (p.Kind == 4) continue;
                 if (p.Fresh)
                 {
                     p.X = _decoRnd.NextDouble() * W;
@@ -433,6 +457,9 @@ namespace DreamIsland
                 Canvas.SetTop(_bulbs[i], H - 6 - 2.5 * Math.Sin(Math.PI * frac));
                 _bulbs[i].Opacity = H < 24 ? 0 : 0.3 + 0.7 * (0.5 + 0.5 * Math.Sin(_decoT * 3.2 + i * 1.3));
             }
+
+            // нечего анимировать — таймер не гоняем
+            if (_parts.Count == 0 && _bulbs.Count == 0) _decoTick.Stop();
         }
     }
 }

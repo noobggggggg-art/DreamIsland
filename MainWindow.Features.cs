@@ -93,6 +93,8 @@ namespace DreamIsland
             InitGlass();
             InitTheme();
             InitTranslator();
+            InitHolidays();
+            InitEffects();
             Apply();
         }
 
@@ -102,6 +104,8 @@ namespace DreamIsland
             _obsTick.Stop();
             DisposeTheme();
             DisposeTranslator();
+            DisposeHolidays();
+            DisposeEffects();
             _levels.Dispose();
             _obs.Stop();
             _clipboard.Dispose();

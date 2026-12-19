@@ -113,6 +113,7 @@ namespace DreamIsland
                 if (_spkR != null) _spkR.Retire();
             }
             MoveIsland(animate && moved);
+            if (moved && _fxReady) ApplyScreenFx();   // эффекты экрана переезжают вместе с островом
         }
 
         private void ApplyMonitorGeometry(DisplayInfo m)

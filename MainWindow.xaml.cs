@@ -216,7 +216,16 @@ namespace DreamIsland
                 return;
             }
 
-            DateText.Foreground = Brushes.White;
+            DateText.Foreground = ThBrush(_theme.Text);   // цвет текста даты задаёт тема
+
+            // в дни перед Новым годом вместо даты — отсчёт (при наведении остаётся полная дата)
+            string hol = HolidayDateText(_state == IslandState.IdleHover);
+            if (hol != null)
+            {
+                DateText.Text = hol;
+                return;
+            }
+
             DateText.Text = _state == IslandState.IdleHover ? FullDate() : ShortDate();
         }
 
@@ -681,6 +690,7 @@ namespace DreamIsland
                                string label, string value, Color valueColor,
                                double volume = -1, int ms = 2000, ImageSource thumb = null)
         {
+            if (volume < 0) IslandBurst();   // искры при уведомлениях (если включены); на громкость не реагируем
             if (thumb != null)
             {
                 ToastThumb.Background = new ImageBrush(thumb) { Stretch = Stretch.UniformToFill };

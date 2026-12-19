@@ -54,10 +54,10 @@ namespace DreamIsland
         private readonly Border _exit;
         private readonly Border _card;
         private readonly ScrollViewer _scroll;
-        private readonly Border[] _cat = new Border[8];
+        private readonly Border[] _cat = new Border[9];
 
-        private static readonly string[] CatIcons = { "\u25F7", "\uE121", "\u266A", "\u2726", "\u25A6", "\u2197", "\uE774", "\u2699" };
-        private static readonly string[] CatNames = { "Часы", "Будильник", "Звук", "Удобство", "Сервисы", "Статистика", "Переводчик", "Настройки" };
+        private static readonly string[] CatIcons = { "\u25F7", "\uE121", "\u266A", "\u2726", "\u25A6", "\u2197", "\uE774", "\uE787", "\u2699" };
+        private static readonly string[] CatNames = { "Часы", "Будильник", "Звук", "Удобство", "Сервисы", "Статистика", "Переводчик", "Праздники", "Настройки" };
 
         private readonly double _pw, _ph;
 
@@ -389,7 +389,7 @@ namespace DreamIsland
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(30) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             var icon = T(CatIcons[idx], 17, PurpleLight, FontWeights.Normal);
-            if (idx == 1 || idx == 6) icon.FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets");   // значок будильника
+            if (idx == 1 || idx == 6 || idx == 7) icon.FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets");   // значок будильника
             icon.VerticalAlignment = VerticalAlignment.Center;
             var name = T(CatNames[idx], 15, White, FontWeights.SemiBold);
             name.VerticalAlignment = VerticalAlignment.Center;
@@ -441,6 +441,7 @@ namespace DreamIsland
                 case 4: page = PageServices(); break;
                 case 5: page = PageStats(); break;
                 case 6: page = PageTranslator(); break;
+                case 7: page = PageHolidays(); break;
                 default: page = PageSettings(); break;
             }
 
